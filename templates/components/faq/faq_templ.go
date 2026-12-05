@@ -58,7 +58,7 @@ func FAQ() templ.Component {
 			return templ_7745c5c3_Err
 		}
 		for _, it := range items {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<details class=\"group py-2\"><summary class=\"flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left font-semibold text-fg hover:text-marro-red transition-colors\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<details class=\"group py-2\"><summary class=\"flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left font-semibold text-fg hover:text-brasa transition-colors\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -71,7 +71,7 @@ func FAQ() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <span class=\"shrink-0 h-7 w-7 rounded-full border border-fg/15 grid place-items-center text-marro-red transition-transform duration-300 group-open:rotate-45\" aria-hidden=\"true\">+</span></summary><p class=\"pb-5 pr-12 text-fg-muted leading-relaxed\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <span class=\"shrink-0 h-7 w-7 rounded-full border border-fg/15 grid place-items-center text-brasa transition-transform duration-300 group-open:rotate-45\" aria-hidden=\"true\">+</span></summary><p class=\"pb-5 pr-12 text-fg-muted leading-relaxed\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

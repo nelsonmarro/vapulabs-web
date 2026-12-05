@@ -1,92 +1,73 @@
 package hero
 
-type consoleLine struct {
-	Prompt string
-	Text   string
-	Status string
-	Accent bool
-}
-
-// Demostración del flujo de facturación de Verith (datos ficticios).
-var consoleLines = []consoleLine{
-	{Prompt: "$", Text: "verith emitir factura --cliente 1790012345001", Status: ""},
-	{Prompt: "›", Text: "3 ítems · Subtotal $412,50 · IVA 15% $61,88", Status: ""},
-	{Prompt: "›", Text: "Total a cobrar", Status: "$474,38"},
-	{Prompt: "›", Text: "Firmando comprobante electrónico", Status: "✓ firmado"},
-	{Prompt: "›", Text: "Enviando al SRI", Status: "✓ recibida"},
-	{Prompt: "›", Text: "Autorización SRI", Status: "✓ AUTORIZADO", Accent: true},
-	{Prompt: "›", Text: "PDF y XML enviados al cliente", Status: "✓ listo"},
-}
-
 templ Hero() {
-	<section id="inicio" class="relative overflow-hidden">
-		<div class="container mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 items-center min-h-[calc(100svh-72px)]">
-			<!-- Mensaje -->
-			<div class="animate-fade-in-up">
-				<p class="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted mb-6 flex items-center gap-3">
-					<span class="h-2 w-2 rounded-full bg-marro-red"></span>
-					Ingeniería de software · Inteligencia artificial
-				</p>
-				<h1 class="text-4xl sm:text-5xl xl:text-6xl font-semibold text-fg leading-[1.05]">
+	<section id="creation" class="creation relative overflow-hidden">
+		<canvas class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+		<div class="relative container mx-auto px-6 pt-14 pb-16 md:pt-20 md:pb-20 grid lg:grid-cols-[1.12fr_1fr] gap-14 lg:gap-16 items-center lg:min-h-[calc(100svh-9rem)]">
+			<div data-copy>
+				<h1 class="text-[2.75rem] sm:text-6xl xl:text-7xl font-bold text-fg leading-[0.98]">
 					Software a medida e IA para empresas que
-					<span class="text-marro-red whitespace-nowrap">no se detienen.</span>
+					<span class="text-brasa whitespace-nowrap">no se detienen.</span>
 				</h1>
 				<p class="mt-7 text-lg md:text-xl text-fg-muted leading-relaxed max-w-xl">
-					Desarrollamos sistemas web, móviles y de escritorio, e integramos agentes de IA que trabajan con tus datos y herramientas. También creamos productos propios como <strong class="text-fg font-semibold">Verith</strong>.
+					Tomamos lo que hoy está disperso en hojas de cálculo, papeles y chats, y lo convertimos en un sistema que trabaja. Hecho a tu medida, con agentes de IA donde aportan.
 				</p>
 				<div class="mt-10 flex flex-col sm:flex-row gap-4">
-					<a href="#contacto" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-marro-red text-white font-semibold rounded-xl hover:bg-marro-ember transition-colors glow-red">
+					<a href="#contacto" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-marro-red text-white font-semibold rounded-xl hover:bg-marro-ember transition-colors">
 						Cotizar un proyecto
-						<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path></svg>
+						<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path></svg>
 					</a>
-					<a href="/proyectos" class="inline-flex items-center justify-center px-8 py-4 border border-fg/20 text-fg font-semibold rounded-xl hover:border-marro-red hover:text-marro-red transition-colors">
+					<a href="/proyectos" class="inline-flex items-center justify-center px-8 py-4 border border-fg/25 text-fg font-semibold rounded-xl hover:border-brasa hover:text-brasa transition-colors">
 						Ver proyectos
 					</a>
 				</div>
 			</div>
-			<!-- Consola en vivo -->
-			<div class="relative animate-fade-in" aria-label="Demostración: emisión de una factura electrónica autorizada por el SRI">
-				<div class="absolute -inset-6 bg-marro-red/10 blur-3xl rounded-[2rem] pointer-events-none"></div>
-				<div id="sri-console" class="relative rounded-2xl border border-fg/10 bg-[#0d0d0d] shadow-2xl overflow-hidden text-left">
-					<div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
-						<div class="flex items-center gap-2">
-							<span class="h-3 w-3 rounded-full bg-marro-red"></span>
-							<span class="h-3 w-3 rounded-full bg-white/20"></span>
-							<span class="h-3 w-3 rounded-full bg-white/20"></span>
+			<div class="creation-stage relative mx-auto w-full max-w-[34rem]">
+				<div data-forms class="creation-forms">
+					for i, f := range forms {
+						<div
+							id={ "forma-" + f.ID }
+							data-form={ f.ID }
+							role="tabpanel"
+							aria-label={ f.Alt }
+							class={ "creation-form", templ.KV("is-shown", i == 0) }
+						>
+							@f.Body
 						</div>
-						<span class="hidden sm:inline font-mono text-[11px] text-neutral-400">verith — facturación electrónica</span>
-						<span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">demo</span>
+					}
+				</div>
+				<div class="creation-controls mt-5">
+					<div class="flex items-center justify-between gap-4 min-h-11">
+						<p id="crear" class="text-sm text-fg-muted">¿Qué quieres crear?</p>
+						<button type="button" data-replay class="creation-replay min-h-11 min-w-28 text-right px-2 -mr-2 text-sm text-fg-muted hover:text-brasa transition-colors cursor-pointer">Ver de nuevo</button>
 					</div>
-					<ol class="font-mono text-[12.5px] sm:text-sm leading-7 p-5 sm:p-6 space-y-0.5 min-h-[17rem]">
-						for _, l := range consoleLines {
-							<li class="console-line flex gap-3">
-								<span class="text-marro-red shrink-0">{ l.Prompt }</span>
-								<span class="text-neutral-300 flex-1">{ l.Text }</span>
-								if l.Status != "" {
-									if l.Accent {
-										<span class="shrink-0 px-2 rounded bg-marro-red text-white font-medium">{ l.Status }</span>
-									} else {
-										<span class="shrink-0 text-neutral-400">{ l.Status }</span>
-									}
+					<div role="tablist" aria-labelledby="crear" class="grid grid-cols-2 sm:grid-cols-4">
+						for i, f := range forms {
+							<button
+								type="button"
+								role="tab"
+								id={ "tab-" + f.ID }
+								aria-controls={ "forma-" + f.ID }
+								if i == 0 {
+									aria-selected="true"
+								} else {
+									aria-selected="false"
+									tabindex="-1"
 								}
-							</li>
+								class="creation-tab"
+							>{ f.Label }</button>
 						}
-						<li class="console-line flex gap-3 pt-2">
-							<span class="text-marro-red">$</span>
-							<span class="console-caret" aria-hidden="true"></span>
-						</li>
-					</ol>
+					</div>
 				</div>
 			</div>
 		</div>
-		<!-- Franja de confianza -->
-		<div class="border-y border-fg/10 bg-surface/60 backdrop-blur-sm">
-			<ul class="container mx-auto px-6 py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 font-mono text-xs uppercase tracking-[0.15em] text-fg-muted">
-				<li class="flex items-center gap-2"><span class="text-marro-red">✓</span> Soluciones con IA</li>
-				<li class="flex items-center gap-2"><span class="text-marro-red">✓</span> Tus datos en tu equipo</li>
-				<li class="flex items-center gap-2"><span class="text-marro-red">✓</span> Código documentado y tuyo</li>
-				<li class="flex items-center gap-2"><span class="text-marro-red">✓</span> Atención remota y directa</li>
-			</ul>
-		</div>
+		<div class="creation-horizon relative" aria-hidden="true"></div>
+		<ul class="relative container mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-6 text-sm text-fg-muted">
+			<li>Soluciones con IA</li>
+			<li>Tus datos bajo tu control</li>
+			<li>Código documentado y tuyo</li>
+			<li>Atención remota y directa</li>
+		</ul>
+		<script type="module" src="/static/js/creation.js"></script>
 	</section>
 }

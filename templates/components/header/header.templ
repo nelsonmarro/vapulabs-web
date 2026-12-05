@@ -20,21 +20,21 @@ templ Header() {
 			</a>
 			<!-- Desktop Navigation -->
 			<nav class="hidden lg:flex space-x-6 font-mono text-xs uppercase tracking-[0.15em] items-center text-fg-muted">
-				<a href="/productos" data-page="/productos" class="hover:text-marro-red transition-colors">Productos</a>
-				<a href="/proyectos" data-page="/proyectos" class="hover:text-marro-red transition-colors">Proyectos</a>
-				<a href="/#servicios" data-nav="servicios" class="hover:text-marro-red transition-colors">Servicios</a>
-				<a href="/#ia" data-nav="ia" class="hover:text-marro-red transition-colors">IA</a>
-				<a href="/#proceso" data-nav="proceso" class="hover:text-marro-red transition-colors">Proceso</a>
+				<a href="/productos" data-page="/productos" class="hover:text-brasa transition-colors">Productos</a>
+				<a href="/proyectos" data-page="/proyectos" class="hover:text-brasa transition-colors">Proyectos</a>
+				<a href="/#servicios" data-nav="servicios" class="hover:text-brasa transition-colors">Servicios</a>
+				<a href="/#ia" data-nav="ia" class="hover:text-brasa transition-colors">IA</a>
+				<a href="/#proceso" data-nav="proceso" class="hover:text-brasa transition-colors">Proceso</a>
 				<!-- Docs Dropdown -->
 				<div class="relative group">
-					<button class="hover:text-marro-red transition-colors flex items-center focus:outline-none uppercase">
+					<button class="hover:text-brasa transition-colors flex items-center focus:outline-none uppercase">
 						DOCS
 						<svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
 					</button>
 					<div class="absolute left-0 mt-0 w-56 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
 						<div class="bg-surface border border-fg/10 rounded-xl shadow-2xl py-2 overflow-hidden">
 							<span class="block px-4 py-2 text-[10px] text-fg-subtle font-bold uppercase tracking-widest border-b border-fg/5 mb-1">Verith</span>
-							<a href="https://docs.verith.marrolabs.com" target="_blank" class="block px-4 py-2 text-fg-soft hover:bg-marro-red/10 hover:text-marro-red transition-colors normal-case font-medium">
+							<a href="https://docs.verith.marrolabs.com" target="_blank" class="block px-4 py-2 text-fg-soft hover:bg-marro-red/10 hover:text-brasa transition-colors normal-case font-medium">
 								Manual de Usuario
 							</a>
 						</div>
@@ -42,14 +42,14 @@ templ Header() {
 				</div>
 				<!-- Pricing Dropdown -->
 				<div class="relative group">
-					<button class="hover:text-marro-red transition-colors flex items-center focus:outline-none uppercase">
+					<button class="hover:text-brasa transition-colors flex items-center focus:outline-none uppercase">
 						PRECIOS
 						<svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
 					</button>
 					<div class="absolute left-0 mt-0 w-48 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
 						<div class="bg-surface border border-fg/10 rounded-xl shadow-2xl py-2 overflow-hidden">
 							<span class="block px-4 py-2 text-[10px] text-fg-subtle font-bold uppercase tracking-widest border-b border-fg/5 mb-1">Apps</span>
-							<a href="/products/verith/pricing" class="block px-4 py-2 text-fg-soft hover:bg-marro-red/10 hover:text-marro-red transition-colors normal-case font-medium">
+							<a href="/products/verith/pricing" class="block px-4 py-2 text-fg-soft hover:bg-marro-red/10 hover:text-brasa transition-colors normal-case font-medium">
 								Verith
 							</a>
 						</div>
@@ -85,7 +85,7 @@ templ Header() {
 				<!-- Internal Close Button -->
 				<button
 					type="button"
-					class="text-fg hover:text-marro-red p-2 -mr-2 focus:outline-none transition-colors cursor-pointer"
+					class="text-fg hover:text-brasa p-2 -mr-2 focus:outline-none transition-colors cursor-pointer"
 					data-on:click="$isMobileMenuOpen = false"
 				>
 					<span class="sr-only">Cerrar menú</span>
@@ -99,32 +99,32 @@ templ Header() {
 				<nav class="flex flex-col space-y-10">
 					<a
 						href="/productos"
-						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-brasa transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Productos</a>
 					<a
 						href="/proyectos"
-						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-brasa transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Proyectos</a>
 					<a
 						href="/#servicios"
-						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-brasa transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Servicios</a>
 					<a
 						href="/#ia"
-						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-brasa transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Inteligencia artificial</a>
 					<a
 						href="/#proceso"
-						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-brasa transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Cómo trabajamos</a>
 					<a
 						href="/#faq"
-						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-brasa transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Preguntas</a>
 					<!-- Docs Mobile Section -->
@@ -133,7 +133,7 @@ templ Header() {
 						<a
 							href="https://docs.verith.marrolabs.com"
 							target="_blank"
-							class="text-lg font-bold text-marro-red flex items-center gap-2"
+							class="text-lg font-bold text-brasa flex items-center gap-2"
 							data-on:click="$isMobileMenuOpen = false"
 						>
 							Verith (Manual de Usuario)
@@ -144,7 +144,7 @@ templ Header() {
 						<p class="text-[10px] text-fg-subtle font-bold uppercase tracking-[0.4em] mb-2">Planes y Precios</p>
 						<a
 							href="/products/verith/pricing"
-							class="text-lg font-bold text-marro-red flex items-center gap-2"
+							class="text-lg font-bold text-brasa flex items-center gap-2"
 							data-on:click="$isMobileMenuOpen = false"
 						>
 							Verith (Facturación SRI)
@@ -153,16 +153,16 @@ templ Header() {
 					</div>
 					<a
 						href="/#contacto"
-						class="text-xl font-bold text-marro-red uppercase tracking-widest"
+						class="text-xl font-bold text-brasa uppercase tracking-widest"
 						data-on:click="$isMobileMenuOpen = false"
 					>Contacto</a>
 				</nav>
 				<!-- Social Links + Theme -->
 				<div class="mt-10 flex items-center space-x-10 border-t border-fg/10 pt-6 pb-10">
-					<a href="https://x.com/nelsonmarro" target="_blank" class="text-fg-subtle hover:text-marro-red transition-colors" title="X">
+					<a href="https://x.com/nelsonmarro" target="_blank" class="text-fg-subtle hover:text-brasa transition-colors" title="X">
 						<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.494h2.039L6.486 3.24H4.298L17.61 20.647z"></path></svg>
 					</a>
-					<a href="https://github.com/nelsonmarro" target="_blank" class="text-fg-subtle hover:text-marro-red transition-colors" title="GitHub">
+					<a href="https://github.com/nelsonmarro" target="_blank" class="text-fg-subtle hover:text-brasa transition-colors" title="GitHub">
 						<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.987 1.029-2.683-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.696 1.028 1.59 1.028 2.683 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
 					</a>
 					@brand.ThemeToggle("ml-auto")

@@ -15,6 +15,7 @@ export default defineConfig({
   build: {
     // Set the output directory
     outDir: 'static/js',
+    modulePreload: false,
     emptyOutDir: true,
     rollupOptions: {
       // Define the entry points

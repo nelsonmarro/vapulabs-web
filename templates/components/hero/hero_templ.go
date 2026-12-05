@@ -8,24 +8,6 @@ package hero
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-type consoleLine struct {
-	Prompt string
-	Text   string
-	Status string
-	Accent bool
-}
-
-// Demostración del flujo de facturación de Verith (datos ficticios).
-var consoleLines = []consoleLine{
-	{Prompt: "$", Text: "verith emitir factura --cliente 1790012345001", Status: ""},
-	{Prompt: "›", Text: "3 ítems · Subtotal $412,50 · IVA 15% $61,88", Status: ""},
-	{Prompt: "›", Text: "Total a cobrar", Status: "$474,38"},
-	{Prompt: "›", Text: "Firmando comprobante electrónico", Status: "✓ firmado"},
-	{Prompt: "›", Text: "Enviando al SRI", Status: "✓ recibida"},
-	{Prompt: "›", Text: "Autorización SRI", Status: "✓ AUTORIZADO", Accent: true},
-	{Prompt: "›", Text: "PDF y XML enviados al cliente", Status: "✓ listo"},
-}
-
 func Hero() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -47,86 +29,146 @@ func Hero() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"inicio\" class=\"relative overflow-hidden\"><div class=\"container mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 items-center min-h-[calc(100svh-72px)]\"><!-- Mensaje --><div class=\"animate-fade-in-up\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-fg-muted mb-6 flex items-center gap-3\"><span class=\"h-2 w-2 rounded-full bg-marro-red\"></span> Ingeniería de software · Inteligencia artificial</p><h1 class=\"text-4xl sm:text-5xl xl:text-6xl font-semibold text-fg leading-[1.05]\">Software a medida e IA para empresas que <span class=\"text-marro-red whitespace-nowrap\">no se detienen.</span></h1><p class=\"mt-7 text-lg md:text-xl text-fg-muted leading-relaxed max-w-xl\">Desarrollamos sistemas web, móviles y de escritorio, e integramos agentes de IA que trabajan con tus datos y herramientas. También creamos productos propios como <strong class=\"text-fg font-semibold\">Verith</strong>.</p><div class=\"mt-10 flex flex-col sm:flex-row gap-4\"><a href=\"#contacto\" class=\"inline-flex items-center justify-center gap-2 px-8 py-4 bg-marro-red text-white font-semibold rounded-xl hover:bg-marro-ember transition-colors glow-red\">Cotizar un proyecto <svg class=\"w-4 h-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 12h14m-6-6l6 6-6 6\"></path></svg></a> <a href=\"/proyectos\" class=\"inline-flex items-center justify-center px-8 py-4 border border-fg/20 text-fg font-semibold rounded-xl hover:border-marro-red hover:text-marro-red transition-colors\">Ver proyectos</a></div></div><!-- Consola en vivo --><div class=\"relative animate-fade-in\" aria-label=\"Demostración: emisión de una factura electrónica autorizada por el SRI\"><div class=\"absolute -inset-6 bg-marro-red/10 blur-3xl rounded-[2rem] pointer-events-none\"></div><div id=\"sri-console\" class=\"relative rounded-2xl border border-fg/10 bg-[#0d0d0d] shadow-2xl overflow-hidden text-left\"><div class=\"flex items-center justify-between px-4 py-3 border-b border-white/10\"><div class=\"flex items-center gap-2\"><span class=\"h-3 w-3 rounded-full bg-marro-red\"></span> <span class=\"h-3 w-3 rounded-full bg-white/20\"></span> <span class=\"h-3 w-3 rounded-full bg-white/20\"></span></div><span class=\"hidden sm:inline font-mono text-[11px] text-neutral-400\">verith — facturación electrónica</span> <span class=\"font-mono text-[10px] uppercase tracking-widest text-neutral-500\">demo</span></div><ol class=\"font-mono text-[12.5px] sm:text-sm leading-7 p-5 sm:p-6 space-y-0.5 min-h-[17rem]\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"creation\" class=\"creation relative overflow-hidden\"><canvas class=\"absolute inset-0 w-full h-full pointer-events-none\" aria-hidden=\"true\"></canvas><div class=\"relative container mx-auto px-6 pt-14 pb-16 md:pt-20 md:pb-20 grid lg:grid-cols-[1.12fr_1fr] gap-14 lg:gap-16 items-center lg:min-h-[calc(100svh-9rem)]\"><div data-copy><h1 class=\"text-[2.75rem] sm:text-6xl xl:text-7xl font-bold text-fg leading-[0.98]\">Software a medida e IA para empresas que <span class=\"text-brasa whitespace-nowrap\">no se detienen.</span></h1><p class=\"mt-7 text-lg md:text-xl text-fg-muted leading-relaxed max-w-xl\">Tomamos lo que hoy está disperso en hojas de cálculo, papeles y chats, y lo convertimos en un sistema que trabaja. Hecho a tu medida, con agentes de IA donde aportan.</p><div class=\"mt-10 flex flex-col sm:flex-row gap-4\"><a href=\"#contacto\" class=\"inline-flex items-center justify-center gap-2 px-8 py-4 bg-marro-red text-white font-semibold rounded-xl hover:bg-marro-ember transition-colors\">Cotizar un proyecto <svg class=\"w-4 h-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 12h14m-6-6l6 6-6 6\"></path></svg></a> <a href=\"/proyectos\" class=\"inline-flex items-center justify-center px-8 py-4 border border-fg/25 text-fg font-semibold rounded-xl hover:border-brasa hover:text-brasa transition-colors\">Ver proyectos</a></div></div><div class=\"creation-stage relative mx-auto w-full max-w-[34rem]\"><div data-forms class=\"creation-forms\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		for _, l := range consoleLines {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<li class=\"console-line flex gap-3\"><span class=\"text-marro-red shrink-0\">")
+		for i, f := range forms {
+			var templ_7745c5c3_Var2 = []any{"creation-form", templ.KV("is-shown", i == 0)}
+			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var2...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var2 string
-			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(l.Prompt)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 63, Col: 56}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</span> <span class=\"text-neutral-300 flex-1\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div id=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var3 string
-			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(l.Text)
+			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs("forma-" + f.ID)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 64, Col: 54}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 29, Col: 27}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</span> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" data-form=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			if l.Status != "" {
-				if l.Accent {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<span class=\"shrink-0 px-2 rounded bg-marro-red text-white font-medium\">")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var4 string
-					templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(l.Status)
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 67, Col: 92}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</span>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				} else {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<span class=\"shrink-0 text-neutral-400\">")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var5 string
-					templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(l.Status)
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 69, Col: 60}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</span>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(f.ID)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 30, Col: 23}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</li>")
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" role=\"tabpanel\" aria-label=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var5 string
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(f.Alt)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 32, Col: 25}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var6 string
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(templ.CSSClasses(templ_7745c5c3_Var2).String())
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 1, Col: 0}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = f.Body.Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<li class=\"console-line flex gap-3 pt-2\"><span class=\"text-marro-red\">$</span> <span class=\"console-caret\" aria-hidden=\"true\"></span></li></ol></div></div></div><!-- Franja de confianza --><div class=\"border-y border-fg/10 bg-surface/60 backdrop-blur-sm\"><ul class=\"container mx-auto px-6 py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 font-mono text-xs uppercase tracking-[0.15em] text-fg-muted\"><li class=\"flex items-center gap-2\"><span class=\"text-marro-red\">✓</span> Soluciones con IA</li><li class=\"flex items-center gap-2\"><span class=\"text-marro-red\">✓</span> Tus datos en tu equipo</li><li class=\"flex items-center gap-2\"><span class=\"text-marro-red\">✓</span> Código documentado y tuyo</li><li class=\"flex items-center gap-2\"><span class=\"text-marro-red\">✓</span> Atención remota y directa</li></ul></div></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div><div class=\"creation-controls mt-5\"><div class=\"flex items-center justify-between gap-4 min-h-11\"><p id=\"crear\" class=\"text-sm text-fg-muted\">¿Qué quieres crear?</p><button type=\"button\" data-replay class=\"creation-replay min-h-11 min-w-28 text-right px-2 -mr-2 text-sm text-fg-muted hover:text-brasa transition-colors cursor-pointer\">Ver de nuevo</button></div><div role=\"tablist\" aria-labelledby=\"crear\" class=\"grid grid-cols-2 sm:grid-cols-4\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		for i, f := range forms {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<button type=\"button\" role=\"tab\" id=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var7 string
+			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs("tab-" + f.ID)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 49, Col: 26}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\" aria-controls=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var8 string
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs("forma-" + f.ID)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 50, Col: 39}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			if i == 0 {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, " aria-selected=\"true\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, " aria-selected=\"false\" tabindex=\"-1\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, " class=\"creation-tab\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var9 string
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(f.Label)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/hero/hero.templ`, Line: 58, Col: 17}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</button>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div></div></div></div><div class=\"creation-horizon relative\" aria-hidden=\"true\"></div><ul class=\"relative container mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-6 text-sm text-fg-muted\"><li>Soluciones con IA</li><li>Tus datos bajo tu control</li><li>Código documentado y tuyo</li><li>Atención remota y directa</li></ul><script type=\"module\" src=\"/static/js/creation.js\"></script></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

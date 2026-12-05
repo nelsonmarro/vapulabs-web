@@ -10,9 +10,9 @@ templ DetailView(title, subtitle, price string, features []string, images []stri
 		<div class="container mx-auto px-6 relative z-10">
 			<!-- Breadcrumb -->
 			<div class="flex items-center space-x-2 text-sm text-fg-subtle mb-8">
-				<a href="/" class="hover:text-marro-red transition-colors">Inicio</a>
+				<a href="/" class="hover:text-brasa transition-colors">Inicio</a>
 				<span>/</span>
-				<a href="/productos" class="hover:text-marro-red transition-colors">Productos</a>
+				<a href="/productos" class="hover:text-brasa transition-colors">Productos</a>
 				<span>/</span>
 				<span class="text-fg-soft">{ title }</span>
 			</div>
@@ -55,25 +55,25 @@ templ DetailView(title, subtitle, price string, features []string, images []stri
 						<h3 class="text-2xl font-bold text-fg mb-4">Descripción del Producto</h3>
 						<p class="text-fg-muted leading-relaxed">
 							¿Estás cansado de perder tiempo con hojas de cálculo complicadas o libretas que se pierden? 
-							<strong class="text-marro-red">Verith</strong> es la solución definitiva diseñada para pequeños empresarios que quieren claridad financiera y cumplir con el SRI sin complicaciones.
+							<strong class="text-brasa">Verith</strong> es la solución definitiva diseñada para pequeños empresarios que quieren claridad financiera y cumplir con el SRI sin complicaciones.
 						</p>
 						<p class="text-fg-muted leading-relaxed mt-4">
 							Con una interfaz moderna, rápida y segura, podrás registrar cada movimiento de tu dinero, entender a dónde se va y planificar tu crecimiento. Ahora con <strong>Facturación Electrónica SRI</strong> integrada y actualizada a la normativa vigente.
 						</p>
 						<h4 class="text-xl font-bold text-fg mt-8 mb-4">Características Destacadas</h4>
 						<ul class="space-y-2 text-fg-muted">
-							<li><strong class="text-marro-red">⚡ Facturación Electrónica SRI:</strong> Emisión ilimitada de facturas, notas de crédito y retenciones cumpliendo con la normativa 2026.</li>
-							<li><strong class="text-marro-red">💼 Contabilidad del Negocio:</strong> Control total de tus ingresos y egresos con conciliación bancaria simplificada.</li>
-							<li><strong class="text-marro-red">📊 Tablero Visual Inteligente:</strong> Deja de adivinar. Mira gráficos claros de tus Ingresos vs. Gastos.</li>
-							<li><strong class="text-marro-red">🚦 Control de Presupuestos Proactivo:</strong> Define límites mensuales y recibe alertas visuales.</li>
-							<li><strong class="text-marro-red">🔄 Pagos Recurrentes Automáticos:</strong> Configúralos una vez y el sistema los registrará por ti.</li>
-							<li><strong class="text-marro-red">🔒 Tus Datos son TUYOS:</strong> Base de datos local, segura y privada</li>
-							<li><strong class="text-marro-red">📄 Reportes Listos:</strong> Exporta a PDF o Excel en segundos para tu contador.</li>
+							<li><strong class="text-brasa">⚡ Facturación Electrónica SRI:</strong> Emisión ilimitada de facturas, notas de crédito y retenciones cumpliendo con la normativa 2026.</li>
+							<li><strong class="text-brasa">💼 Contabilidad del Negocio:</strong> Control total de tus ingresos y egresos con conciliación bancaria simplificada.</li>
+							<li><strong class="text-brasa">📊 Tablero Visual Inteligente:</strong> Deja de adivinar. Mira gráficos claros de tus Ingresos vs. Gastos.</li>
+							<li><strong class="text-brasa">🚦 Control de Presupuestos Proactivo:</strong> Define límites mensuales y recibe alertas visuales.</li>
+							<li><strong class="text-brasa">🔄 Pagos Recurrentes Automáticos:</strong> Configúralos una vez y el sistema los registrará por ti.</li>
+							<li><strong class="text-brasa">🔒 Tus Datos son TUYOS:</strong> Base de datos local, segura y privada</li>
+							<li><strong class="text-brasa">📄 Reportes Listos:</strong> Exporta a PDF o Excel en segundos para tu contador.</li>
 						</ul>
 						<!-- Documentation Card -->
 						<div class="mt-12 p-6 rounded-2xl bg-fg/5 border border-fg/10 flex items-center justify-between group hover:border-marro-red/30 transition-all duration-300">
 							<div class="flex items-center space-x-4">
-								<div class="p-3 rounded-xl bg-marro-red/10 text-marro-red">
+								<div class="p-3 rounded-xl bg-marro-red/10 text-brasa">
 									<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
 								</div>
 								<div>
@@ -94,12 +94,12 @@ templ DetailView(title, subtitle, price string, features []string, images []stri
 						<div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-marro-red to-transparent opacity-50"></div>
 						<p class="text-xs text-fg-subtle uppercase tracking-widest mb-2">by Marro Labs</p>
 						<h1 class="text-3xl md:text-4xl font-bold text-fg mb-2">{ title }</h1>
-						<p class="text-xl text-marro-red mb-6">{ subtitle }</p>
+						<p class="text-xl text-brasa mb-6">{ subtitle }</p>
 						<div class="space-y-4 mb-8">
 							for _, feature := range features {
 								<div class="flex items-start">
 									<div class="flex-shrink-0 h-6 w-6 rounded-full bg-marro-red/10 flex items-center justify-center mt-0.5">
-										<svg class="h-4 w-4 text-marro-red" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<svg class="h-4 w-4 text-brasa" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
 										</svg>
 									</div>
@@ -109,7 +109,7 @@ templ DetailView(title, subtitle, price string, features []string, images []stri
 						</div>
 						<div class="space-y-4">
 							<div class="grid grid-cols-2 gap-4">
-								<a href="/products/verith/download" class="col-span-1 py-4 bg-transparent border border-marro-red text-marro-red hover:bg-marro-red hover:text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center text-center leading-tight">
+								<a href="/products/verith/download" class="col-span-1 py-4 bg-transparent border border-marro-red text-brasa hover:bg-marro-red hover:text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center text-center leading-tight">
 									<span>Prueba la App<br/><span class="text-xs font-normal opacity-80">15 días gratis</span></span>
 								</a>
 								<a href="/products/verith/pricing" class="col-span-1 py-4 bg-marro-red hover:bg-marro-ember text-white font-bold rounded-xl transition-all duration-300 glow-red-hover flex items-center justify-center">
@@ -117,7 +117,7 @@ templ DetailView(title, subtitle, price string, features []string, images []stri
 								</a>
 							</div>
 							<a href="https://docs.verith.marrolabs.com" target="_blank" class="w-full py-3 bg-fg/5 border border-fg/10 hover:bg-fg/10 text-fg-soft font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group">
-								<svg class="w-4 h-4 mr-2 text-fg-subtle group-hover:text-marro-red transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+								<svg class="w-4 h-4 mr-2 text-fg-subtle group-hover:text-brasa transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
 								Ver Manual de Usuario
 							</a>
 							<p class="text-center text-xs text-fg-subtle">Pago seguro procesado por Lemon Squeezy</p>

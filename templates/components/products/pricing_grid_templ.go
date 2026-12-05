@@ -98,7 +98,7 @@ func PricingGrid(isAnnual bool, basicLink, pymeLink, corpLink string) templ.Comp
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" data-on:click=\"@get('/products/verith/pricing/view?annual=true')\">Anual <span class=\"ml-1 text-[9px] bg-fg text-bg px-1.5 py-0.5 rounded-full\">-17%</span></button></div></div><!-- Pricing Cards --><div class=\"grid md:grid-cols-3 gap-6 max-w-7xl mx-auto mb-20 items-center\"><!-- Basic Plan --><div class=\"bg-surface border border-fg/10 rounded-3xl p-6 hover:border-marro-red/30 transition-all duration-300 relative group h-full flex flex-col\"><h3 class=\"text-xl font-bold text-marro-red mb-2\">Plan Básico</h3><p class=\"text-sm text-fg-muted mb-4 h-10\">Ideal para freelancers, consultores y negocios de un solo punto.</p><div class=\"mb-6\"><span class=\"text-3xl font-bold text-fg\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" data-on:click=\"@get('/products/verith/pricing/view?annual=true')\">Anual <span class=\"ml-1 text-[9px] bg-fg text-bg px-1.5 py-0.5 rounded-full\">-17%</span></button></div></div><!-- Pricing Cards --><div class=\"grid md:grid-cols-3 gap-6 max-w-7xl mx-auto mb-20 items-center\"><!-- Basic Plan --><div class=\"bg-surface border border-fg/10 rounded-3xl p-6 hover:border-marro-red/30 transition-all duration-300 relative group h-full flex flex-col\"><h3 class=\"text-xl font-bold text-brasa mb-2\">Plan Básico</h3><p class=\"text-sm text-fg-muted mb-4 h-10\">Ideal para freelancers, consultores y negocios de un solo punto.</p><div class=\"mb-6\"><span class=\"text-3xl font-bold text-fg\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -132,7 +132,7 @@ func PricingGrid(isAnnual bool, basicLink, pymeLink, corpLink string) templ.Comp
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var8 = []any{"text-xs text-marro-red mt-1 transition-opacity duration-300", templ.KV("opacity-100", isAnnual), templ.KV("opacity-0", !isAnnual)}
+		var templ_7745c5c3_Var8 = []any{"text-xs text-brasa mt-1 transition-opacity duration-300", templ.KV("opacity-100", isAnnual), templ.KV("opacity-0", !isAnnual)}
 		templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var8...)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -150,7 +150,7 @@ func PricingGrid(isAnnual bool, basicLink, pymeLink, corpLink string) templ.Comp
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\">Ahorras $20.88</div></div><ul class=\"space-y-3 mb-8 flex-1\"><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> 1 Puesto de Trabajo</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> Facturación SRI Ilimitada</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> Reportes y Reconciliación</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> Soporte por Email</li></ul><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\">Ahorras $20.88</div></div><ul class=\"space-y-3 mb-8 flex-1\"><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> 1 Puesto de Trabajo</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> Facturación SRI Ilimitada</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> Reportes y Reconciliación</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> Soporte por Email</li></ul><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -163,7 +163,7 @@ func PricingGrid(isAnnual bool, basicLink, pymeLink, corpLink string) templ.Comp
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" class=\"lemonsqueezy-button block w-full py-3 bg-transparent border border-fg/20 hover:border-marro-red text-fg-soft hover:text-marro-red font-bold text-center rounded-xl transition-all duration-300 text-sm\">Elegir Básico</a></div><!-- PYME Plan --><div class=\"bg-surface border border-marro-red rounded-3xl p-8 glow-red relative transform md:-translate-y-4 h-full flex flex-col z-10\"><div class=\"absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-marro-red to-transparent\"></div><div class=\"absolute -top-3 left-1/2 -translate-x-1/2 bg-marro-red text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg\">Más Popular</div><h3 class=\"text-2xl font-bold text-marro-red mb-2\">Plan PYME</h3><p class=\"text-sm text-fg-soft mb-4 h-10\">Perfecto para negocios con sucursales o múltiples cajas.</p><div class=\"mb-6\"><span class=\"text-4xl font-bold text-fg\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" class=\"lemonsqueezy-button block w-full py-3 bg-transparent border border-fg/20 hover:border-marro-red text-fg-soft hover:text-brasa font-bold text-center rounded-xl transition-all duration-300 text-sm\">Elegir Básico</a></div><!-- PYME Plan --><div class=\"bg-surface border border-marro-red rounded-3xl p-8 glow-red relative transform md:-translate-y-4 h-full flex flex-col z-10\"><div class=\"absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-marro-red to-transparent\"></div><div class=\"absolute -top-3 left-1/2 -translate-x-1/2 bg-marro-red text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg\">Más Popular</div><h3 class=\"text-2xl font-bold text-brasa mb-2\">Plan PYME</h3><p class=\"text-sm text-fg-soft mb-4 h-10\">Perfecto para negocios con sucursales o múltiples cajas.</p><div class=\"mb-6\"><span class=\"text-4xl font-bold text-fg\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -197,7 +197,7 @@ func PricingGrid(isAnnual bool, basicLink, pymeLink, corpLink string) templ.Comp
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var11 = []any{"text-xs text-marro-red mt-1 transition-opacity duration-300", templ.KV("opacity-100", isAnnual), templ.KV("opacity-0", !isAnnual)}
+		var templ_7745c5c3_Var11 = []any{"text-xs text-brasa mt-1 transition-opacity duration-300", templ.KV("opacity-100", isAnnual), templ.KV("opacity-0", !isAnnual)}
 		templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var11...)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -215,7 +215,7 @@ func PricingGrid(isAnnual bool, basicLink, pymeLink, corpLink string) templ.Comp
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\">Ahorras $40.88</div></div><ul class=\"space-y-3 mb-8 flex-1\"><li class=\"flex items-start text-sm text-fg font-medium\"><span class=\"mr-2 text-marro-red\">🔥</span> Hasta 3 Puestos de Trabajo</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> Todo lo del plan Básico</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> Gestión centralizada</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-marro-red font-bold\">✓</span> Soporte Prioritario</li></ul><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\">Ahorras $40.88</div></div><ul class=\"space-y-3 mb-8 flex-1\"><li class=\"flex items-start text-sm text-fg font-medium\"><span class=\"mr-2 text-brasa\">🔥</span> Hasta 3 Puestos de Trabajo</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> Todo lo del plan Básico</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> Gestión centralizada</li><li class=\"flex items-start text-sm text-fg-soft\"><span class=\"mr-2 text-brasa font-bold\">✓</span> Soporte Prioritario</li></ul><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -40,19 +40,19 @@ func Manifesto() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"nosotros\" class=\"py-24 md:py-28 relative border-t border-fg/5\"><div class=\"container mx-auto px-6\"><div class=\"grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start\"><div class=\"reveal\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-marro-red mb-4 flex items-center gap-3\"><span class=\"h-px w-8 bg-marro-red\"></span> Nuestra filosofía</p><h2 class=\"text-3xl md:text-4xl font-semibold text-fg leading-[1.15]\">Software sólido para negocios que no se detienen.</h2><p class=\"mt-6 font-mono text-xs uppercase tracking-[0.2em] text-fg-muted\">Nuestro compromiso: <span class=\"text-marro-red\">resultados, no excusas.</span></p></div><dl class=\"divide-y divide-fg/10 border-y border-fg/10\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"nosotros\" class=\"py-24 md:py-28 relative border-t border-fg/5\"><div class=\"container mx-auto px-6\"><div class=\"grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start\"><div class=\"reveal\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-brasa mb-4 flex items-center gap-3\">Nuestra filosofía</p><h2 class=\"text-3xl md:text-4xl font-semibold text-fg leading-[1.15]\">Software sólido para negocios que no se detienen.</h2><p class=\"mt-6 font-mono text-xs uppercase tracking-[0.2em] text-fg-muted\">Nuestro compromiso: <span class=\"text-brasa\">resultados, no excusas.</span></p></div><dl class=\"divide-y divide-fg/10 border-y border-fg/10\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, v := range values {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"reveal py-6 grid sm:grid-cols-[14rem_1fr] gap-2 sm:gap-8\"><dt class=\"font-display text-lg font-semibold text-fg\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"reveal py-6 grid sm:grid-cols-[14rem_1fr] gap-2 sm:gap-8\"><dt class=\"font-display text-xl font-semibold text-fg\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var2 string
 			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(v.Title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/about/manifesto.templ`, Line: 33, Col: 71}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/about/manifesto.templ`, Line: 32, Col: 71}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 			if templ_7745c5c3_Err != nil {
@@ -65,7 +65,7 @@ func Manifesto() templ.Component {
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(v.Text)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/about/manifesto.templ`, Line: 34, Col: 57}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/about/manifesto.templ`, Line: 33, Col: 57}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {

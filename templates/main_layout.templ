@@ -25,18 +25,18 @@ templ MainLayout(title string) {
 					root.setAttribute("data-theme", next);
 					try { localStorage.setItem("theme", next); } catch (e) {}
 					var meta = document.querySelector('meta[name="theme-color"]');
-					if (meta) { meta.setAttribute("content", next === "light" ? "#fafafa" : "#0a0a0a"); }
+					if (meta) { meta.setAttribute("content", next === "light" ? "#f6f3f4" : "#0b0708"); }
 				};
 			</script>
-			<meta name="theme-color" content="#0a0a0a"/>
+			<meta name="theme-color" content="#0b0708"/>
 			<link rel="icon" type="image/svg+xml" href="/static/img/favicons/favicon.svg"/>
 			<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicons/favicon-32x32.png"/>
 			<link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicons/favicon-16x16.png"/>
 			<link rel="apple-touch-icon" sizes="180x180" href="/static/img/favicons/apple-icon-180x180.png"/>
 			<link rel="manifest" href="/static/img/favicons/manifest.json"/>
-			<link rel="preconnect" href="https://fonts.googleapis.com"/>
-			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-			<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+			<link rel="preload" href="/static/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin/>
+			<link rel="preload" href="/static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin/>
+			<link rel="preload" href="/static/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin/>
 			<link rel="stylesheet" href="/static/css/output.css"/>
 			<script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.0-RC.7/bundles/datastar.js"></script>
 			<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
@@ -46,7 +46,7 @@ templ MainLayout(title string) {
 						window.LemonSqueezy.Setup({
 							checkout: {
 								dark: true,
-								accentColor: "#dc2626"
+								accentColor: "#d41f1f"
 							}
 						});
 					}
@@ -60,7 +60,6 @@ templ MainLayout(title string) {
 			data-signals='{"isMobileMenuOpen": false}'
 			data-class='{"overflow-hidden": $isMobileMenuOpen}'
 		>
-			<div class="bg-aurora" aria-hidden="true"><span></span></div>
 			{ children... }
 		</body>
 	</html>

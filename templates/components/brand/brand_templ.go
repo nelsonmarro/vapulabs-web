@@ -8,7 +8,8 @@ package brand
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-// Isotipo: cuadrado rojo con una "M" recortada.
+// Isotipo «constelación»: la M formada por puntos encendidos en una cuadrícula de 5 × 5,
+// como los caracteres que se ordenan en el hero.
 func Mark(class string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -48,7 +49,7 @@ func Mark(class string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#DC2626\"></rect> <path d=\"M8 23V9h3.5l4.5 6.5L20.5 9H24v14h-3.2v-8.7L16 21l-4.8-6.7V23z\" fill=\"#fff\"></path></svg>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#D41F1F\"></rect> <g fill=\"#FFF1E8\"><circle cx=\"7\" cy=\"7\" r=\"1.75\"></circle> <circle cx=\"11.5\" cy=\"7\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"16\" cy=\"7\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"20.5\" cy=\"7\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"25\" cy=\"7\" r=\"1.75\"></circle> <circle cx=\"7\" cy=\"11.5\" r=\"1.75\"></circle> <circle cx=\"11.5\" cy=\"11.5\" r=\"1.75\"></circle> <circle cx=\"16\" cy=\"11.5\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"20.5\" cy=\"11.5\" r=\"1.75\"></circle> <circle cx=\"25\" cy=\"11.5\" r=\"1.75\"></circle> <circle cx=\"7\" cy=\"16\" r=\"1.75\"></circle> <circle cx=\"11.5\" cy=\"16\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"16\" cy=\"16\" r=\"1.75\"></circle> <circle cx=\"20.5\" cy=\"16\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"25\" cy=\"16\" r=\"1.75\"></circle> <circle cx=\"7\" cy=\"20.5\" r=\"1.75\"></circle> <circle cx=\"11.5\" cy=\"20.5\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"16\" cy=\"20.5\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"20.5\" cy=\"20.5\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"25\" cy=\"20.5\" r=\"1.75\"></circle> <circle cx=\"7\" cy=\"25\" r=\"1.75\"></circle> <circle cx=\"11.5\" cy=\"25\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"16\" cy=\"25\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"20.5\" cy=\"25\" r=\"0.9\" fill-opacity=\".28\"></circle> <circle cx=\"25\" cy=\"25\" r=\"1.75\"></circle></g></svg>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -56,7 +57,7 @@ func Mark(class string) templ.Component {
 	})
 }
 
-// Logo completo: isotipo + wordmark "MARRO Labs".
+// Logo completo: isotipo + wordmark «marrolabs» en Geist.
 func Logo() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -86,7 +87,7 @@ func Logo() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<span class=\"font-display text-xl leading-none\"><span class=\"font-bold text-fg\">MARRO</span> <span class=\"font-normal text-marro-red\">Labs</span></span></span>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<span class=\"font-sans text-[1.4rem] leading-none tracking-[-0.045em]\"><span class=\"font-semibold text-fg\">marro</span><span class=\"font-normal text-brasa\">labs</span></span></span>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -116,7 +117,7 @@ func ThemeToggle(class string) templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		var templ_7745c5c3_Var6 = []any{"p-2 rounded-lg text-fg-muted hover:text-marro-red hover:bg-fg/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-marro-red", class}
+		var templ_7745c5c3_Var6 = []any{"p-2 rounded-lg text-fg-muted hover:text-brasa hover:bg-fg/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-marro-red", class}
 		templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var6...)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -164,14 +165,14 @@ func SectionHeader(eyebrow, title, subtitle string) templ.Component {
 			templ_7745c5c3_Var8 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"max-w-3xl mb-14 reveal\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-marro-red mb-4 flex items-center gap-3\"><span class=\"h-px w-8 bg-marro-red\"></span> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"max-w-3xl mb-14 reveal\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-brasa mb-4 flex items-center gap-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(eyebrow)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 43, Col: 12}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 68, Col: 12}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 		if templ_7745c5c3_Err != nil {
@@ -184,7 +185,7 @@ func SectionHeader(eyebrow, title, subtitle string) templ.Component {
 		var templ_7745c5c3_Var10 string
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 45, Col: 78}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 70, Col: 78}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 		if templ_7745c5c3_Err != nil {
@@ -202,7 +203,7 @@ func SectionHeader(eyebrow, title, subtitle string) templ.Component {
 			var templ_7745c5c3_Var11 string
 			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(subtitle)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 47, Col: 67}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 72, Col: 67}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 			if templ_7745c5c3_Err != nil {
@@ -250,20 +251,20 @@ func SeeAll(href, label string) templ.Component {
 		var templ_7745c5c3_Var13 templ.SafeURL
 		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(href))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 55, Col: 31}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 80, Col: 31}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-fg hover:text-marro-red transition-colors\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-fg hover:text-brasa transition-colors\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var14 string
 		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(label)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 56, Col: 10}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 81, Col: 10}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 		if templ_7745c5c3_Err != nil {
@@ -299,14 +300,14 @@ func PageIntro(eyebrow, title, subtitle string) templ.Component {
 			templ_7745c5c3_Var15 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<section class=\"pt-20 pb-12 md:pt-28 md:pb-16\"><div class=\"container mx-auto px-6\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-marro-red mb-5 flex items-center gap-3 animate-fade-in\"><span class=\"h-px w-8 bg-marro-red\"></span> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<section class=\"pt-20 pb-12 md:pt-28 md:pb-16\"><div class=\"container mx-auto px-6\"><p class=\"font-mono text-xs uppercase tracking-[0.2em] text-brasa mb-5 flex items-center gap-3 animate-fade-in\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var16 string
 		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(eyebrow)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 68, Col: 13}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 92, Col: 13}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
 		if templ_7745c5c3_Err != nil {
@@ -319,7 +320,7 @@ func PageIntro(eyebrow, title, subtitle string) templ.Component {
 		var templ_7745c5c3_Var17 string
 		templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 70, Col: 109}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 94, Col: 109}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
 		if templ_7745c5c3_Err != nil {
@@ -332,7 +333,7 @@ func PageIntro(eyebrow, title, subtitle string) templ.Component {
 		var templ_7745c5c3_Var18 string
 		templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(subtitle)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 71, Col: 107}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/brand/brand.templ`, Line: 95, Col: 107}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
 		if templ_7745c5c3_Err != nil {

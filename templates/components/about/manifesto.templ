@@ -16,21 +16,20 @@ templ Manifesto() {
 		<div class="container mx-auto px-6">
 			<div class="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start">
 				<div class="reveal">
-					<p class="font-mono text-xs uppercase tracking-[0.2em] text-marro-red mb-4 flex items-center gap-3">
-						<span class="h-px w-8 bg-marro-red"></span>
+					<p class="font-mono text-xs uppercase tracking-[0.2em] text-brasa mb-4 flex items-center gap-3">
 						Nuestra filosofía
 					</p>
 					<h2 class="text-3xl md:text-4xl font-semibold text-fg leading-[1.15]">
 						Software sólido para negocios que no se detienen.
 					</h2>
 					<p class="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
-						Nuestro compromiso: <span class="text-marro-red">resultados, no excusas.</span>
+						Nuestro compromiso: <span class="text-brasa">resultados, no excusas.</span>
 					</p>
 				</div>
 				<dl class="divide-y divide-fg/10 border-y border-fg/10">
 					for _, v := range values {
 						<div class="reveal py-6 grid sm:grid-cols-[14rem_1fr] gap-2 sm:gap-8">
-							<dt class="font-display text-lg font-semibold text-fg">{ v.Title }</dt>
+							<dt class="font-display text-xl font-semibold text-fg">{ v.Title }</dt>
 							<dd class="text-fg-muted leading-relaxed">{ v.Text }</dd>
 						</div>
 					}

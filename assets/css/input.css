@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
+/* Fuentes propias (OFL), subconjunto latino */
+/* Respaldos con las mismas medidas: el texto no salta al cargar la fuente. */
+@font-face { font-family: "Ysabeau Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 87.3%; }
+@font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 101.5%; }
+@font-face { font-family: "Geist"; src: url("/static/fonts/geist.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; src: url("/static/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 500; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Ysabeau"; src: url("/static/fonts/ysabeau.woff2") format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* Variante `light:` para estilos exclusivos del tema claro */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /* Colores de marca (fijos en ambos temas) */
 @theme {
-    --color-marro-red: #dc2626;
-    --color-marro-ember: #ef4444;
-    --color-marro-blood: #450a0a;
-    --color-marro-steel: #a3a3a3;
+    --color-marro-red: #d41f1f;
+    --color-marro-ember: #b31717;
 
-    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Ysabeau", "Ysabeau Fallback", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
@@ -24,43 +30,65 @@
     --color-fg-soft: var(--fg-soft);
     --color-fg-muted: var(--fg-muted);
     --color-fg-subtle: var(--fg-subtle);
+    --color-brasa: var(--brasa);
 }
 
 @layer base {
     :root {
-        --bg: #0a0a0a;
-        --surface: #121212;
-        --elevated: #1a1a1a;
-        --fg: #ffffff;
-        --fg-soft: #d4d4d4;
-        --fg-muted: #a3a3a3;
-        --fg-subtle: #737373;
-        --glow: rgba(220, 38, 38, 0.35);
-        --aurora-opacity: 0.22;
+        --bg: #0b0708;
+        --surface: #140e10;
+        --elevated: #1d1518;
+        --fg: #fff1e8;
+        --fg-soft: #e6d8d1;
+        --fg-muted: #bcadac;
+        --fg-subtle: #a3979a;
+        --brasa: #ff5a47;
+        --glow: rgba(212, 31, 31, 0.32);
+        --light-rgb: 255, 226, 206;
+        --halo-rgb: 255, 138, 96;
+        --red-rgb: 212, 31, 31;
+        --cold-rgb: 141, 127, 130;
+        --hot-rgb: 255, 177, 153;
+        --white-rgb: 255, 255, 255;
+        --fg-rgb: 255, 241, 232;
+        --fg-soft-rgb: 230, 216, 209;
+        --fg-muted-rgb: 188, 173, 172;
+        --fg-subtle-rgb: 163, 151, 154;
+        --brasa-rgb: 255, 90, 71;
         color-scheme: dark;
     }
 
     :root[data-theme="light"] {
-        --bg: #fafafa;
+        --bg: #f6f3f4;
         --surface: #ffffff;
-        --elevated: #f4f4f5;
-        --fg: #0a0a0a;
-        --fg-soft: #262626;
-        --fg-muted: #525252;
-        --fg-subtle: #737373;
-        --glow: rgba(220, 38, 38, 0.15);
-        --aurora-opacity: 0.12;
+        --elevated: #ece7e9;
+        --fg: #170d0f;
+        --fg-soft: #35282b;
+        --fg-muted: #55484c;
+        --fg-subtle: #62565a;
+        --brasa: #c01818;
+        --glow: rgba(212, 31, 31, 0.14);
+        --light-rgb: 212, 31, 31;
+        --halo-rgb: 255, 120, 80;
+        --red-rgb: 212, 31, 31;
+        --cold-rgb: 132, 119, 123;
+        --hot-rgb: 224, 48, 31;
+        --fg-rgb: 23, 13, 15;
+        --fg-soft-rgb: 53, 40, 43;
+        --fg-muted-rgb: 85, 72, 76;
+        --fg-subtle-rgb: 98, 86, 90;
+        --brasa-rgb: 192, 24, 24;
         color-scheme: light;
     }
 
-    /* Titulares: Geist con tracking ajustado */
     h1, h2, h3, .font-display {
         font-family: var(--font-display);
-        letter-spacing: -0.04em;
+        font-variant-numeric: lining-nums;
+        letter-spacing: -0.022em;
     }
 
     h3 {
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
     }
 
     :focus-visible {
@@ -84,75 +112,194 @@
         box-shadow: 0 0 28px var(--glow);
     }
 
-    /* Fondo animado: manchas de degradado rojo que se desplazan lentamente */
-    .bg-aurora {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        overflow: hidden;
-        pointer-events: none;
+    /* Hero «Del caos al orden» (assets/js/creation.ts) */
+    .creation-forms {
+        display: grid;
+        height: 30rem;
     }
 
-    .bg-aurora::before,
-    .bg-aurora::after,
-    .bg-aurora > span {
+    .creation-form {
+        grid-area: 1 / 1;
+        min-width: 0;
+        height: 30rem;
+    }
+
+    .creation-form:not(.is-shown) {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .form-surface {
+        background: color-mix(in oklab, var(--surface) 94%, transparent);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--fg) 12%, transparent), 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] .form-surface {
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent), 0 24px 60px -28px rgba(60, 10, 15, 0.35);
+    }
+
+    .form-card {
+        background: color-mix(in oklab, var(--fg) 5%, transparent);
+    }
+
+    .form-cover {
+        background: #a11616;
+    }
+
+    .form-house {
+        color: #ffd9cb;
+    }
+
+    .form-house-a { fill: #c93a2c; }
+    .form-house-b { fill: #8a1212; }
+    .form-house-c { fill: #6d0e0e; }
+
+    @media (max-width: 39.99rem) {
+        .form-seal-tight { padding-inline: 0.45rem; }
+        .form-seal-tight svg { display: none; }
+    }
+
+    .form-phone {
+        width: 16.5rem;
+        border-radius: 2.4rem;
+        outline: 5px solid color-mix(in oklab, var(--fg) 14%, var(--surface));
+    }
+
+    .form-map {
+        background: color-mix(in oklab, var(--fg) 5%, transparent);
+    }
+
+    .form-ask {
+        background: color-mix(in oklab, var(--color-marro-red) 24%, var(--surface));
+    }
+
+    .form-step::before {
         content: "";
         position: absolute;
-        width: 70vmax;
-        height: 70vmax;
-        border-radius: 9999px;
-        opacity: var(--aurora-opacity);
-        will-change: transform;
+        left: 0;
+        top: 0.4rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 99px;
+        background: var(--brasa);
     }
 
-    .bg-aurora::before {
-        top: -30vmax;
-        left: -20vmax;
-        background: radial-gradient(circle, #dc2626 0%, transparent 60%);
-        animation: aurora-a 24s ease-in-out infinite alternate;
+    .form-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 0.21875rem;
+        top: 0.9rem;
+        bottom: -1rem;
+        width: 1px;
+        background: color-mix(in oklab, var(--brasa) 45%, transparent);
     }
 
-    .bg-aurora::after {
-        bottom: -35vmax;
-        right: -25vmax;
-        background: radial-gradient(circle, #991b1b 0%, transparent 60%);
-        animation: aurora-b 30s ease-in-out infinite alternate;
+    .form-seal {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border-radius: 0.5rem;
+        background: var(--color-marro-red);
+        padding: 0.4rem 0.65rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        font-weight: 600;
+        color: #fff;
     }
 
-    .bg-aurora > span {
-        top: 30%;
-        left: 40%;
-        width: 50vmax;
-        height: 50vmax;
-        background: radial-gradient(circle, #ef4444 0%, transparent 60%);
-        opacity: calc(var(--aurora-opacity) * 0.6);
-        animation: aurora-c 36s ease-in-out infinite alternate;
+    html:not(.js) .creation-controls {
+        display: none;
     }
 
-    @keyframes aurora-a {
-        0% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(25vw, 15vh) scale(1.15); }
-        100% { transform: translate(10vw, 40vh) scale(0.95); }
+    .creation:not(.is-live) .creation-controls {
+        visibility: hidden;
     }
 
-    @keyframes aurora-b {
-        0% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(-30vw, -20vh) scale(1.1); }
-        100% { transform: translate(-10vw, -45vh) scale(1); }
+    .creation-tab {
+        position: relative;
+        min-height: 2.75rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--fg-muted);
+        border-bottom: 1px solid color-mix(in oklab, var(--fg) 15%, transparent);
+        cursor: pointer;
+        transition: color 0.2s;
     }
 
-    @keyframes aurora-c {
-        0% { transform: translate(0, 0) scale(0.9); }
-        50% { transform: translate(-35vw, 20vh) scale(1.2); }
-        100% { transform: translate(15vw, -25vh) scale(1); }
+    .creation-tab::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: var(--brasa);
+        transform: scaleX(0);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .bg-aurora::before,
-        .bg-aurora::after,
-        .bg-aurora > span {
-            animation: none;
-        }
+    .creation-tab:hover,
+    .creation-tab[aria-selected="true"] {
+        color: var(--fg);
+    }
+
+    .creation-tab[aria-selected="true"]::after {
+        transform: none;
+    }
+
+    .creation-horizon {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--brasa) 30%, rgb(var(--hot-rgb)) 68%, transparent);
+        opacity: 0.55;
+    }
+
+    .js .creation .creation-form {
+        opacity: 0;
+        will-change: opacity;
+        transition: opacity 0.22s linear, visibility 0s 0.22s;
+    }
+
+    .js .creation.is-formed .creation-form.is-shown {
+        opacity: 1;
+        transition: opacity 0.4s linear;
+    }
+
+    .js .creation .creation-horizon {
+        transform: scaleX(0);
+        transform-origin: 68% 50%;
+    }
+
+    .js .creation.is-lit .creation-horizon {
+        transform: none;
+        transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .js .creation .form-seal {
+        opacity: 0;
+        transform: scale(1.3);
+    }
+
+    .js .creation.is-alive .is-shown .form-seal {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.25s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Si el script no llega a ejecutarse, el primer sistema aparece igual. */
+    .js .creation:not(.is-live) .creation-form.is-shown,
+    .js .creation:not(.is-live) .is-shown .form-seal {
+        animation: creation-fallback 0.4s linear 5s forwards;
+    }
+
+    .creation-replay {
+        visibility: hidden;
+    }
+
+    .creation.is-done .creation-replay,
+    .creation.is-touring .creation-replay {
+        visibility: visible;
+    }
+
+    @keyframes creation-fallback {
+        to { opacity: 1; transform: none; }
     }
 
     /* Aparición al hacer scroll (solo con JS activo) */
@@ -167,39 +314,12 @@
         transform: none;
     }
 
-    /* Consola del hero */
-    .js .console-line {
-        opacity: 0;
-        transform: translateX(-4px);
-        transition: opacity 0.25s ease-out, transform 0.25s ease-out;
-    }
-
-    .js .console-line.on {
-        opacity: 1;
-        transform: none;
-    }
-
-    .console-caret {
-        display: inline-block;
-        width: 0.55em;
-        height: 1.1em;
-        vertical-align: -0.2em;
-        background: var(--color-marro-red);
-        animation: caret 1s steps(1) infinite;
-    }
-
-    @keyframes caret {
-        50% { opacity: 0; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        .js .reveal,
-        .js .console-line {
+        .js .reveal {
             opacity: 1;
             transform: none;
             transition: none;
         }
-        .console-caret { animation: none; }
     }
 
     .animate-fade-in {
@@ -219,4 +339,256 @@
         from { opacity: 0; transform: translateY(8px); }
         to { opacity: 1; transform: translateY(0); }
     }
+}
+
+/* Escenas de las secciones. Sin capa a propósito: deben ganar a las utilidades de Tailwind.
+   Los estados iniciales solo aplican bajo html.scenes, que añade scenes.mts. */
+
+/* Verith: la luz revela la captura sobre su plano. */
+.sweep-cover,
+.sweep-beam {
+    display: none;
+}
+
+.scenes .sweep-cover {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.sweep-plan {
+    position: absolute;
+    inset: 0;
+    color: rgb(var(--brasa-rgb));
+    background-image:
+        linear-gradient(rgba(var(--brasa-rgb), 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--brasa-rgb), 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.sweep-plan svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+}
+
+.sweep-plan svg * {
+    vector-effect: non-scaling-stroke;
+}
+
+/* En claro el plano es una hoja de dibujo: líneas más finas y sin rellenos rosados. */
+[data-theme='light'] .sweep-plan {
+    background-image:
+        linear-gradient(rgba(var(--brasa-rgb), 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--brasa-rgb), 0.045) 1px, transparent 1px);
+}
+
+[data-theme='light'] .sweep-plan svg {
+    opacity: 0.55;
+}
+
+[data-theme='light'] .sweep-plan [fill-opacity] {
+    fill-opacity: 0.04;
+}
+
+.scenes .sweep-beam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.sweep-beam::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: rgb(var(--light-rgb));
+    box-shadow: 0 0 18px 5px rgba(var(--halo-rgb), 0.55);
+}
+
+.scenes [data-scene='sweep'].is-on .sweep-cover {
+    transform: translateX(101%);
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+.scenes [data-scene='sweep'].is-on .sweep-plan {
+    transform: translateX(-101%);
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+.scenes [data-scene='sweep'].is-on .sweep-beam {
+    transform: translateX(100%);
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+    animation: sweep-beam 1.6s linear 0.15s backwards;
+}
+
+@keyframes sweep-beam {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scenes [data-scene] *,
+    .scenes [data-scene] *::before,
+    .scenes [data-scene] *::after,
+    .scenes [data-days] * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Servicios: un solo bloque que la luz separa en cuatro.
+   Solo transform y opacity: el radio no cambia y cada tarjeta funde su contenido de una vez. */
+[data-card]::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid rgb(var(--brasa-rgb));
+    box-shadow: 0 0 22px rgba(var(--red-rgb), 0.35);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scenes [data-scene='split'] [data-card] {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+}
+
+.scenes [data-scene='split'] [data-card]::after {
+    opacity: 1;
+}
+
+.scenes [data-scene='split'] [data-card-body] {
+    opacity: 0;
+}
+
+.scenes [data-scene='split'].is-on [data-card] {
+    transform: none;
+    transition:
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+        border-color 0.2s;
+}
+
+.scenes [data-scene='split'].is-on [data-card]::after {
+    opacity: 0;
+    transition: opacity 0.9s ease 0.55s;
+}
+
+.scenes [data-scene='split'].is-on [data-card-body] {
+    opacity: 1;
+    transition: opacity 0.6s ease-out calc(0.55s + var(--k, 0) * 0.08s);
+}
+
+[data-card]:nth-child(2) { --k: 1; }
+[data-card]:nth-child(3) { --k: 2; }
+[data-card]:nth-child(4) { --k: 3; }
+
+/* IA: un aliento recorre los patrones y los enciende en orden. */
+.pulse-cell {
+    position: relative;
+    isolation: isolate;
+}
+
+.pulse-cell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(120% 100% at 0% 0%, rgba(var(--red-rgb), 0.22), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* En claro un rojo diluido se lee rosado: el aliento es apenas un tinte. */
+[data-theme='light'] .pulse-cell::before {
+    background: radial-gradient(90% 80% at 0% 0%, rgba(var(--red-rgb), 0.07), transparent 60%);
+}
+
+.pulse-cell:nth-child(2) { --i: 1; }
+.pulse-cell:nth-child(3) { --i: 2; }
+.pulse-cell:nth-child(4) { --i: 3; }
+.pulse-cell:nth-child(5) { --i: 4; }
+.pulse-cell:nth-child(6) { --i: 5; }
+
+.scenes [data-scene='pulse'] .pulse-name {
+    color: var(--fg-subtle);
+}
+
+.scenes [data-scene='pulse'].is-on .pulse-name {
+    color: var(--brasa);
+    transition: color 0.5s ease calc(0.3s + var(--i, 0) * 0.18s);
+}
+
+.scenes [data-scene='pulse'].is-on .pulse-cell::before {
+    animation: pulse-breath 1.5s ease-in-out calc(var(--i, 0) * 0.18s) backwards;
+}
+
+@keyframes pulse-breath {
+    0% { opacity: 0; }
+    35% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Proyectos: la segunda captura se desprende de la primera. */
+.scenes [data-scene='emerge'] [data-emerge] {
+    opacity: 0;
+    transform-origin: 0 0;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1));
+}
+
+.scenes [data-scene='emerge'].is-on [data-emerge] {
+    opacity: 1;
+    transform: none;
+    transition:
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+        opacity 0.35s ease-out 0.1s;
+}
+
+/* Proceso: una línea de luz recorre los días al ritmo del scroll. */
+.day-line {
+    display: none;
+}
+
+.scenes .day-line {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(var(--red-rgb)), rgb(var(--brasa-rgb)));
+    box-shadow: 0 0 12px rgba(var(--red-rgb), 0.5);
+    transform: scaleX(var(--f, 0));
+    transform-origin: left;
+}
+
+.scenes [data-days] .day-num {
+    color: var(--fg-subtle);
+    transition: color 0.4s ease;
+}
+
+.scenes [data-days] .is-lit .day-num {
+    color: var(--brasa);
+}
+
+/* La punta de la luz: viaja con el borde (solo transform) y se apaga en cada extremo. */
+.scenes [data-days] > li::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -5px;
+    width: 100%;
+    height: 10px;
+    background: radial-gradient(circle at 5px 50%, rgb(var(--light-rgb)) 0 2.5px, rgba(var(--halo-rgb), 0.55) 3.5px, transparent 9px) no-repeat;
+    transform: translateX(calc(var(--f, 0) * 100%));
+    opacity: min(1, calc(var(--f, 0) * (1 - var(--f, 0)) * 14));
+    pointer-events: none;
 }

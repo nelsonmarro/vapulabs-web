@@ -1,0 +1,41 @@
+package products
+
+// Planos de línea por producto: solo los productos con plano tienen barrido de luz.
+func planFor(slug string) templ.Component {
+	if slug == "verith" {
+		return verithPlan()
+	}
+	return nil
+}
+
+// Plano de la pantalla de resumen de Verith, alineado con su captura (2556 × 1540).
+templ verithPlan() {
+	<svg viewBox="0 0 2556 1540" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+		<rect x="12" y="20" width="2528" height="1505" rx="14"></rect>
+		<path d="M12 72H2540M425 72V1525"></path>
+		<rect x="22" y="153" width="398" height="60" rx="4" fill="currentColor" fill-opacity=".08"></rect>
+		<path d="M22 278H420M22 342H420M22 407H420M22 472H420"></path>
+		<g stroke-opacity=".45">
+			<path d="M72 183H300M72 247H230M72 312H165M72 376H160M72 441H170M72 506H270"></path>
+			<path d="M452 112H660M1153 112H1350M458 268H620M1158 268H1300M1856 268H1960"></path>
+			<path d="M690 340H885M1390 340H1580M2100 340H2270M845 430H1080M1880 430H2150M1950 1143H2080"></path>
+			<path d="M458 1240H925M470 1320H612M2270 1320H2508M470 1483H655M2270 1483H2508"></path>
+		</g>
+		<rect x="442" y="146" width="691" height="59" rx="4"></rect>
+		<rect x="1143" y="146" width="687" height="59" rx="4"></rect>
+		<rect x="1842" y="146" width="691" height="59" rx="4" fill="currentColor" fill-opacity=".12"></rect>
+		<rect x="443" y="228" width="687" height="142" rx="4"></rect>
+		<rect x="1143" y="228" width="687" height="142" rx="4"></rect>
+		<rect x="1842" y="228" width="691" height="142" rx="4"></rect>
+		<rect x="602" y="544" width="721" height="481"></rect>
+		<path d="M735 570H1300M735 630H1300M735 690H1300M735 750H1300M735 810H1300M735 870H1300" stroke-opacity=".3"></path>
+		<path d="M730 928H1300"></path>
+		<rect x="742" y="667" width="270" height="261" fill="currentColor" fill-opacity=".1"></rect>
+		<rect x="1018" y="798" width="270" height="130" fill="currentColor" fill-opacity=".1"></rect>
+		<rect x="1612" y="502" width="800" height="565"></rect>
+		<circle cx="2014" cy="770" r="200"></circle>
+		<path d="M2014 770V570M2014 770L2203 707M2014 770L2167 893M2014 770L1993 969M2014 770L1846 880"></path>
+		<rect x="443" y="1200" width="2090" height="325" rx="4"></rect>
+		<rect x="457" y="1355" width="2063" height="17" rx="8" fill="currentColor" fill-opacity=".2"></rect>
+	</svg>
+}

@@ -24,7 +24,7 @@ func (f *fakeEmailSender) SendContactForm(name, email, message string) error {
 
 func TestContactHandler_HandleSubmit(t *testing.T) {
 	const (
-		success     = "¡Mensaje Recibido!"
+		success     = "Mensaje recibido"
 		sendFailure = "No pudimos enviar tu mensaje"
 	)
 

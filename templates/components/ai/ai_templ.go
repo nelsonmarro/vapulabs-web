@@ -59,12 +59,12 @@ func AI() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-start\"><!-- Patrones --><ul class=\"grid sm:grid-cols-2 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-start\"><!-- Patrones --><ul data-scene=\"pulse\" class=\"grid sm:grid-cols-2 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for i, p := range patterns {
-			var templ_7745c5c3_Var2 = []any{"reveal bg-bg p-7", templ.KV("sm:col-span-2", i == len(patterns)-1)}
+			var templ_7745c5c3_Var2 = []any{"pulse-cell bg-bg p-7", templ.KV("sm:col-span-2", i == len(patterns)-1)}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var2...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -82,14 +82,14 @@ func AI() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\"><p class=\"font-mono text-[11px] uppercase tracking-widest text-marro-red mb-3\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\"><p class=\"pulse-name font-mono text-[11px] uppercase tracking-widest text-brasa mb-3\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(p.Name)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/ai/ai.templ`, Line: 34, Col: 94}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/ai/ai.templ`, Line: 34, Col: 101}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
@@ -113,19 +113,19 @@ func AI() templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</ul><!-- Casos de uso --><div class=\"reveal rounded-2xl border border-fg/10 bg-surface/70 backdrop-blur-sm p-8\"><p class=\"font-display text-xl font-semibold text-fg mb-6\">Dónde suele aportar más</p><ul class=\"space-y-4\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</ul><!-- Casos de uso --><div class=\"reveal rounded-2xl border border-fg/10 bg-surface/70 backdrop-blur-sm p-8\"><p class=\"font-display text-2xl font-semibold text-fg mb-6\">Dónde suele aportar más</p><ul class=\"space-y-4\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, u := range useCases {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<li class=\"flex gap-3 text-fg-muted leading-relaxed\"><span class=\"text-marro-red font-bold\">✓</span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<li class=\"flex gap-3 text-fg-muted leading-relaxed\"><span class=\"text-brasa font-bold\">✓</span>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var6 string
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(u)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/ai/ai.templ`, Line: 44, Col: 112}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/ai/ai.templ`, Line: 44, Col: 108}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 			if templ_7745c5c3_Err != nil {

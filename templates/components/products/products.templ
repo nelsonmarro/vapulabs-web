@@ -23,12 +23,23 @@ templ Products() {
 templ ProductShowcase(p catalog.Product) {
 	<div class="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-center reveal">
 		<a href={ templ.SafeURL(p.DetailURL) } class="group block relative rounded-2xl border border-fg/10 bg-surface p-2 shadow-2xl light:shadow-xl overflow-hidden" aria-label={ "Ver " + p.Name + " en detalle" }>
-			<img
-				src={ p.Image }
-				alt={ p.ImageAlt }
-				loading="lazy"
-				class="w-full rounded-xl transition-transform duration-700 group-hover:scale-[1.02]"
-			/>
+			<div
+				class="sweep relative overflow-hidden rounded-xl"
+				if planFor(p.Slug) != nil {
+					data-scene="sweep"
+				}
+			>
+				<img
+					src={ p.Image }
+					alt={ p.ImageAlt }
+					loading="lazy"
+					class="w-full rounded-xl transition-transform duration-700 group-hover:scale-[1.02]"
+				/>
+				if planFor(p.Slug) != nil {
+					<div class="sweep-cover" aria-hidden="true"><div class="sweep-plan">@planFor(p.Slug)</div></div>
+					<span class="sweep-beam" aria-hidden="true"></span>
+				}
+			</div>
 			<span class="absolute top-5 left-5 font-mono text-[10px] uppercase tracking-widest bg-bg/80 backdrop-blur px-2.5 py-1 rounded-md text-fg-muted border border-fg/10">Captura real</span>
 		</a>
 		<div>
@@ -36,7 +47,7 @@ templ ProductShowcase(p catalog.Product) {
 			<ul class="space-y-5">
 				for _, f := range p.Features {
 					<li class="flex gap-4">
-						<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
+						<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-brasa grid place-items-center text-sm font-bold">✓</span>
 						<div>
 							<p class="font-semibold text-fg">{ f.Title }</p>
 							<p class="text-sm text-fg-muted">{ f.Text }</p>
@@ -47,13 +58,13 @@ templ ProductShowcase(p catalog.Product) {
 			<div class="mt-9 pt-7 border-t border-fg/10 flex flex-wrap items-end justify-between gap-6">
 				<div>
 					if p.TrialDays > 0 {
-						<p class="font-mono text-xs uppercase tracking-widest text-marro-red mb-1">{ fmt.Sprintf("%d días gratis", p.TrialDays) }</p>
+						<p class="font-mono text-xs uppercase tracking-widest text-brasa mb-1">{ fmt.Sprintf("%d días gratis", p.TrialDays) }</p>
 					}
 					<p class="text-fg"><span class="font-display text-3xl font-semibold">{ p.PriceFrom }</span> <span class="text-fg-muted text-sm">{ p.PricePeriod }</span></p>
 				</div>
 				<div class="flex gap-3">
 					if p.TrialURL != "" {
-						<a href={ templ.SafeURL(p.TrialURL) } class="px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-marro-red transition-colors">Probar gratis</a>
+						<a href={ templ.SafeURL(p.TrialURL) } class="px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-brasa transition-colors">Probar gratis</a>
 					}
 					<a href={ templ.SafeURL(p.DetailURL) } class="px-5 py-3 rounded-xl bg-marro-red text-white text-sm font-semibold hover:bg-marro-ember transition-colors">{ "Ver " + p.Name }</a>
 				</div>

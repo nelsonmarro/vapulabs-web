@@ -28,27 +28,27 @@ templ ProjectCase(p catalog.Project, flip bool) {
 			<p class="text-lg text-fg-muted leading-relaxed">{ p.Summary }</p>
 			<ul class="mt-8 space-y-3">
 				for _, b := range p.Built {
-					<li class="flex gap-3 text-fg-soft"><span class="text-marro-red font-bold">✓</span>{ b }</li>
+					<li class="flex gap-3 text-fg-soft"><span class="text-brasa font-bold">✓</span>{ b }</li>
 				}
 			</ul>
 			<div class="mt-9 pt-6 border-t border-fg/10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-fg-subtle">
 				<span>{ strings.Join(p.Stack, " · ") }</span>
 				if p.URL != "" {
-					<a href={ templ.SafeURL(p.URL) } target="_blank" rel="noopener" class="text-marro-red hover:text-marro-ember">Ver sitio →</a>
+					<a href={ templ.SafeURL(p.URL) } target="_blank" rel="noopener" class="text-brasa hover:text-fg">Ver sitio →</a>
 				} else if p.Status != "" {
-					<span class="inline-flex items-center gap-2 text-marro-red">
-						<span class="h-1.5 w-1.5 rounded-full bg-marro-red animate-pulse"></span>
+					<span class="inline-flex items-center gap-2 text-brasa">
+						<span class="h-1.5 w-1.5 rounded-full bg-marro-red"></span>
 						{ p.Status }
 					</span>
 				}
 			</div>
 		</div>
-		<div class={ "reveal order-1 relative pb-10 sm:pb-16 sm:pr-10", templ.KV("lg:order-2", !flip), templ.KV("lg:order-1", flip) }>
+		<div data-scene="emerge" class={ "reveal order-1 relative pb-10 sm:pb-16 sm:pr-10", templ.KV("lg:order-2", !flip), templ.KV("lg:order-1", flip) }>
 			if len(p.Images) > 0 {
-				<img src={ p.Images[0].Src } alt={ p.Images[0].Alt } width="1424" height="900" loading="lazy" class="w-full rounded-xl border border-fg/10 shadow-2xl"/>
+				<img data-emerge-from src={ p.Images[0].Src } alt={ p.Images[0].Alt } width="1424" height="900" loading="lazy" class="w-full rounded-xl border border-fg/10 shadow-2xl"/>
 			}
 			if len(p.Images) > 1 {
-				<img src={ p.Images[1].Src } alt={ p.Images[1].Alt } width="1424" height="900" loading="lazy" class="hidden sm:block absolute -bottom-2 -right-2 w-[58%] rounded-xl border border-fg/15 shadow-2xl"/>
+				<img data-emerge src={ p.Images[1].Src } alt={ p.Images[1].Alt } width="1424" height="900" loading="lazy" class="hidden sm:block absolute -bottom-2 -right-2 w-[58%] rounded-xl border border-fg/15 shadow-2xl"/>
 			}
 		</div>
 	</div>

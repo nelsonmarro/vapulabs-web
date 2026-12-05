@@ -21,11 +21,12 @@ templ Process() {
 	<section id="proceso" class="py-24 md:py-32 relative border-t border-fg/5 bg-surface/40">
 		<div class="container mx-auto px-6">
 			@brand.SectionHeader("Cómo trabajamos", "Sabes qué pasa en cada etapa.", "Sin sorpresas: antes de escribir una línea de código ya conoces el alcance, el plazo y el costo.")
-			<ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10">
+			<ol data-days class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10">
 				for i, s := range steps {
-					<li class="reveal bg-bg p-8 flex flex-col">
-						<span class="font-mono text-sm text-marro-red mb-8">{ fmt.Sprintf("%02d", i+1) }</span>
-						<h3 class="text-xl font-semibold text-fg mb-3">{ s.Title }</h3>
+					<li class="reveal relative bg-bg p-8 flex flex-col">
+						<span class="day-line" aria-hidden="true"></span>
+						<span class="day-num font-mono text-sm text-brasa mb-8">{ fmt.Sprintf("%02d", i+1) }</span>
+						<h3 class="text-2xl font-semibold text-fg mb-3">{ s.Title }</h3>
 						<p class="text-fg-muted leading-relaxed">{ s.Text }</p>
 					</li>
 				}

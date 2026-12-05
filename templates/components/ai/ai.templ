@@ -28,20 +28,20 @@ templ AI() {
 			@brand.SectionHeader("Inteligencia artificial", "IA aplicada a tu negocio, no como experimento.", "Diseñamos soluciones con los patrones agénticos más recientes, integradas con los sistemas que ya usas y con controles para que funcionen en producción.")
 			<div class="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-start">
 				<!-- Patrones -->
-				<ul class="grid sm:grid-cols-2 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10">
+				<ul data-scene="pulse" class="grid sm:grid-cols-2 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10">
 					for i, p := range patterns {
-						<li class={ "reveal bg-bg p-7", templ.KV("sm:col-span-2", i == len(patterns)-1) }>
-							<p class="font-mono text-[11px] uppercase tracking-widest text-marro-red mb-3">{ p.Name }</p>
+						<li class={ "pulse-cell bg-bg p-7", templ.KV("sm:col-span-2", i == len(patterns)-1) }>
+							<p class="pulse-name font-mono text-[11px] uppercase tracking-widest text-brasa mb-3">{ p.Name }</p>
 							<p class="text-fg-soft leading-relaxed">{ p.Text }</p>
 						</li>
 					}
 				</ul>
 				<!-- Casos de uso -->
 				<div class="reveal rounded-2xl border border-fg/10 bg-surface/70 backdrop-blur-sm p-8">
-					<p class="font-display text-xl font-semibold text-fg mb-6">Dónde suele aportar más</p>
+					<p class="font-display text-2xl font-semibold text-fg mb-6">Dónde suele aportar más</p>
 					<ul class="space-y-4">
 						for _, u := range useCases {
-							<li class="flex gap-3 text-fg-muted leading-relaxed"><span class="text-marro-red font-bold">✓</span>{ u }</li>
+							<li class="flex gap-3 text-fg-muted leading-relaxed"><span class="text-brasa font-bold">✓</span>{ u }</li>
 						}
 					</ul>
 					<a href="#contacto" class="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-marro-red text-white text-sm font-semibold hover:bg-marro-ember transition-colors">

@@ -1,0 +1,194 @@
+package hero
+
+// Los sistemas que el hero crea con los mismos caracteres. Datos ficticios.
+// data-edge: contorno que dibujan las motas. data-still: aparece al final.
+
+type form struct {
+	ID    string
+	Label string
+	Alt   string
+	Body  templ.Component
+}
+
+var forms = []form{
+	{ID: "operacion", Label: "Operación", Alt: "Ejemplo de sistema a medida: tablero con los pedidos del día", Body: operacion()},
+	{ID: "plataforma", Label: "Plataforma", Alt: "Ejemplo de plataforma web: portal de cursos con comunidad", Body: plataforma()},
+	{ID: "movil", Label: "App móvil", Alt: "Ejemplo de app móvil: visitas del día de un equipo técnico", Body: movil()},
+	{ID: "agente", Label: "Agente de IA", Alt: "Ejemplo de agente de IA: prepara una compra y pide aprobación a una persona", Body: agente()},
+}
+
+type order struct{ ID, Client, Detail string }
+
+type lane struct {
+	Name   string
+	Orders []order
+}
+
+var lanes = []lane{
+	{Name: "Recibido", Orders: []order{{"1051", "Ferretería Sol", "24 cajas"}, {"1052", "Café Norte", "8 sacos"}, {"1053", "Taller Ruiz", "3 piezas"}}},
+	{Name: "En camino", Orders: []order{{"1049", "Vivero Alba", "40 macetas"}, {"1050", "Librería Faro", "12 cajas"}}},
+	{Name: "Entregado", Orders: []order{{"1048", "Panadería Luz", "6 sacos"}}},
+}
+
+templ operacion() {
+	<div data-edge class="form-surface rounded-2xl w-full h-full flex flex-col p-4 sm:p-6">
+		<div class="flex items-baseline justify-between gap-3">
+			<p class="font-display text-xl sm:text-2xl font-semibold text-fg">Pedidos de hoy</p>
+			<p class="font-mono text-xs text-fg-subtle">Ejemplo</p>
+		</div>
+		<div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3 flex-1">
+			for i, l := range lanes {
+				<div class="flex flex-col gap-2 sm:gap-2.5">
+					<p class="text-xs text-fg-muted border-b border-fg/15 pb-2">{ l.Name }</p>
+					for _, o := range l.Orders {
+						<div class="form-card rounded-lg px-2 py-3 sm:px-3">
+							<p class="font-mono text-xs text-fg-subtle">{ o.ID }</p>
+							<p class="text-[12px] sm:text-sm leading-tight text-fg mt-1">{ o.Client }</p>
+							<p class="text-xs text-fg-muted mt-1">{ o.Detail }</p>
+							if i == 2 {
+								<p data-still class="form-seal form-seal-tight mt-3">
+									@check()
+									Firmado
+								</p>
+							}
+						</div>
+					}
+				</div>
+			}
+		</div>
+		<div class="mt-4 border-t border-fg/15 pt-3 flex items-center gap-3">
+			<p class="text-xs text-fg-muted">Bodega ocupada</p>
+			<span class="flex-1 h-1.5 rounded-full bg-fg/10 overflow-hidden" aria-hidden="true"><span class="block h-full w-[64%] rounded-full bg-brasa"></span></span>
+			<p class="font-mono text-xs text-fg">64%</p>
+		</div>
+	</div>
+}
+
+type course struct{ Name, Detail string }
+
+var courses = []course{
+	{"Carpintería", "12 clases"},
+	{"Soldadura", "9 clases"},
+	{"Dibujo técnico", "15 clases"},
+}
+
+templ plataforma() {
+	<div data-edge class="form-surface rounded-2xl w-full h-full flex flex-col overflow-hidden">
+		<div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-fg/12">
+			<p class="font-display text-lg font-semibold text-fg">Escuela de oficios</p>
+			<p class="font-mono text-xs text-fg-subtle">Ejemplo</p>
+		</div>
+		<div data-edge class="form-cover relative flex-1 flex flex-col justify-end p-4 sm:p-6 min-h-0">
+			<svg class="form-house absolute right-4 sm:right-8 top-4 sm:top-12 w-[38%] sm:w-[40%]" viewBox="34 36 144 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+				<path class="form-house-b" d="M45.6 145.52 L117 181.64 L117 142.54 L45.6 106.42 Z"></path>
+				<path class="form-house-c" d="M171.4 154.12 L117 181.64 L117 142.54 L144.2 96.48 L171.4 115.02 Z"></path>
+				<path class="form-house-a" d="M35.4 111.52 L117 152.8 L149.3 99.06 L67.7 57.78 Z"></path>
+				<path class="form-house-a" d="M151.85 164.01 L135.7 172.18 L135.7 145.83 L151.85 137.66 Z"></path>
+				<path class="form-house-c" d="M57.5 138.79 L72.8 146.53 L72.8 132.08 L57.5 124.34 Z"></path>
+				<path class="form-house-c" d="M84.7 152.55 L100 160.29 L100 145.84 L84.7 138.1 Z"></path>
+			</svg>
+			<p class="relative font-display text-[1.75rem] sm:text-[2.25rem] leading-none font-semibold text-white max-w-[10ch]">Oficios que se aprenden haciendo.</p>
+			<p class="relative mt-3 text-sm text-white max-w-[26ch]">Clases en vivo y una comunidad que responde.</p>
+		</div>
+		<div class="px-4 sm:px-6 py-4">
+			<div class="grid grid-cols-3 gap-2 sm:gap-3">
+				for _, c := range courses {
+					<div class="form-card rounded-lg p-2 sm:p-3">
+						<p class="text-[12px] sm:text-sm leading-tight text-fg">{ c.Name }</p>
+						<p class="text-xs text-fg-muted mt-1">{ c.Detail }</p>
+					</div>
+				}
+			</div>
+			<div class="mt-4 flex items-center justify-between gap-3">
+				<p class="text-xs sm:text-sm text-fg-muted">128 estudiantes conectados</p>
+				<p data-still class="form-seal">
+					@check()
+					Publicado
+				</p>
+			</div>
+		</div>
+	</div>
+}
+
+type visit struct {
+	Time, Name, Place string
+	Done              bool
+}
+
+var visits = []visit{
+	{"08:30", "Revisión de bomba", "Edificio Los Pinos", true},
+	{"10:15", "Cambio de filtros", "Hotel Mirador", false},
+	{"12:00", "Instalación nueva", "Colegio Central", false},
+}
+
+templ movil() {
+	<div data-edge class="form-surface form-phone h-full mx-auto flex flex-col px-5 pt-4 pb-5">
+		<div class="flex justify-between">
+			<p class="font-mono text-xs text-fg-muted">09:41</p>
+			<p class="font-mono text-xs text-fg-subtle">Ejemplo</p>
+		</div>
+		<p class="mt-4 font-display text-2xl font-semibold text-fg leading-tight">Tus visitas</p>
+		<svg class="mt-3 w-full flex-1 min-h-0 rounded-xl form-map" viewBox="0 0 224 160" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+			<path d="M-10 46 L86 28 L240 60 M-10 124 L120 106 L240 136 M48 -10 L66 170 M160 -10 L148 170" stroke="currentColor" stroke-width="8" opacity=".1"></path>
+			<path d="M32 118 L60 114 L52.5 34.5 L86 28 L156 43 L151.5 113" stroke="var(--brasa)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path>
+			<circle cx="32" cy="118" r="5" fill="var(--brasa)"></circle>
+			<circle cx="151.5" cy="113" r="6.5" fill="var(--surface)" stroke="var(--brasa)" stroke-width="3.5"></circle>
+		</svg>
+		<ul class="mt-3 divide-y divide-fg/12">
+			for _, v := range visits {
+				<li class="flex gap-3 py-2">
+					<span class={ "font-mono text-xs leading-5", templ.KV("text-brasa", !v.Done), templ.KV("text-fg-subtle", v.Done) }>{ v.Time }</span>
+					<span class="flex-1">
+						<span class="block text-sm leading-5 text-fg">{ v.Name }</span>
+						<span class="block text-xs text-fg-muted">{ v.Place }</span>
+					</span>
+				</li>
+			}
+		</ul>
+		<p data-still class="form-seal mt-3 self-center">
+			@check()
+			Guardado sin internet
+		</p>
+	</div>
+}
+
+type agentStep struct{ Did, Found string }
+
+var agentSteps = []agentStep{
+	{"Revisó el inventario", "3 repuestos bajo el mínimo"},
+	{"Comparó proveedores", "4 ofertas, 2 con entrega el martes"},
+	{"Preparó la orden", "OC-0217, lista para enviar"},
+}
+
+templ agente() {
+	<div class="w-full h-full flex flex-col justify-center gap-4">
+		<div data-edge class="form-ask self-end rounded-2xl rounded-br-md px-4 py-3 max-w-[85%]">
+			<p class="text-[15px] leading-snug text-fg">Pide los repuestos que faltan para esta semana.</p>
+		</div>
+		<div data-edge class="form-surface rounded-2xl rounded-bl-md px-5 py-4 w-[92%]">
+			<div class="flex items-baseline justify-between gap-3">
+				<p class="font-display text-lg font-semibold text-fg">Agente de compras</p>
+				<p class="font-mono text-xs text-fg-subtle">Ejemplo</p>
+			</div>
+			<ol class="mt-3 space-y-3">
+				for _, s := range agentSteps {
+					<li class="form-step relative pl-5">
+						<p class="text-sm leading-5 text-fg">{ s.Did }</p>
+						<p class="text-xs leading-4 text-fg-muted">{ s.Found }</p>
+					</li>
+				}
+			</ol>
+		</div>
+		<div data-edge class="form-surface rounded-2xl self-end w-[92%] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+			<p class="text-sm sm:text-[15px] text-fg">¿Envío la orden al proveedor?</p>
+			<p data-still class="form-seal">
+				@check()
+				Aprobado por una persona
+			</p>
+		</div>
+	</div>
+}
+
+templ check() {
+	<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+}

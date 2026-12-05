@@ -45,23 +45,25 @@ templ Services() {
 	<section id="servicios" class="py-24 md:py-32 relative border-t border-fg/5">
 		<div class="container mx-auto px-6">
 			@brand.SectionHeader("Servicios", "Qué podemos construir para tu empresa.", "Cada proyecto empieza por entender tu negocio. Estas son las formas en que solemos ayudar.")
-			<div class="grid md:grid-cols-2 gap-6">
+			<div data-scene="split" class="relative grid md:grid-cols-2 gap-6">
 				for _, s := range serviceList {
-					<article class="reveal group flex flex-col p-8 rounded-2xl bg-surface/70 backdrop-blur-sm border border-fg/10 hover:border-marro-red/50 transition-colors">
-						<div class="h-12 w-12 rounded-xl bg-marro-red/10 text-marro-red grid place-items-center mb-7">
-							<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d={ s.Icon }></path></svg>
+					<article data-card class="group relative flex flex-col p-8 rounded-2xl bg-surface/70 border border-fg/10 hover:border-marro-red/50 transition-colors">
+						<div data-card-body class="flex flex-col flex-1">
+							<div class="h-12 w-12 rounded-xl bg-marro-red/10 text-brasa grid place-items-center mb-7">
+								<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d={ s.Icon }></path></svg>
+							</div>
+							<h3 class="text-2xl font-semibold text-fg mb-3">{ s.Title }</h3>
+							<p class="text-fg-muted leading-relaxed mb-7">{ s.Summary }</p>
+							<p class="font-mono text-[11px] uppercase tracking-widest text-fg-subtle mb-3">Qué recibes</p>
+							<ul class="space-y-2 mb-8">
+								for _, d := range s.Delivers {
+									<li class="flex gap-3 text-sm text-fg-soft"><span class="text-brasa font-bold">✓</span>{ d }</li>
+								}
+							</ul>
+							<p class="mt-auto pt-5 border-t border-fg/10 text-sm text-fg-muted">
+								<span class="font-semibold text-fg">Ideal para:</span> { s.IdealFor }
+							</p>
 						</div>
-						<h3 class="text-xl font-semibold text-fg mb-3">{ s.Title }</h3>
-						<p class="text-fg-muted leading-relaxed mb-7">{ s.Summary }</p>
-						<p class="font-mono text-[11px] uppercase tracking-widest text-fg-subtle mb-3">Qué recibes</p>
-						<ul class="space-y-2 mb-8">
-							for _, d := range s.Delivers {
-								<li class="flex gap-3 text-sm text-fg-soft"><span class="text-marro-red font-bold">✓</span>{ d }</li>
-							}
-						</ul>
-						<p class="mt-auto pt-5 border-t border-fg/10 text-sm text-fg-muted">
-							<span class="font-semibold text-fg">Ideal para:</span> { s.IdealFor }
-						</p>
 					</article>
 				}
 			</div>
